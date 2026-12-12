@@ -1,96 +1,82 @@
 # Car Maintenance Tracker
 
-An Android app for keeping vehicle maintenance records in one place.
+**Final project outline**  
+December 12, 2026
 
-**Development milestone:** 0.2  
-**Updated:** November 23, 2026
+## I. Project description
 
-## Project purpose
+**A.** I developed Car Maintenance Tracker as an Android service log for one vehicle. A driver can record work at the repair shop and look it up during a later visit.
 
-Vehicle owners need a way to keep track of services without searching through separate receipts and notes. This project organizes service descriptions, dates, mileage, and costs so previous maintenance is easier to review.
+**B.** Each entry keeps the service description, date, odometer reading, and cost together. The driver can close the app and return to the same records later.
 
-The project is intended for one person managing one vehicle. The current prototype provides a working service log. Vehicle details and upcoming maintenance targets are planned for a later update.
+## II. Problem addressed
 
-## Current features
+**A.** A bank statement might show a $49.99 charge from a repair shop without identifying the work. If the receipt is at home, the driver may have no way to tell a mechanic when the oil was last changed or what the mileage was at the time.
 
-- Home screen with navigation and a count of saved services.
-- Add Service form for the service performed, date, mileage, and cost in USD.
-- Input checks for required information, valid calendar dates, nonnegative whole-number mileage, and a nonnegative cost with up to two decimal places.
-- Service History with records ordered by service date, newest first.
-- Local SQLite storage, with saved records available after an app restart.
+**B.** With the log, the driver can look up an oil change recorded at 55,000 miles. If the odometer now reads 58,200, the driver can work out that 3,200 miles have passed since that service.
 
-Completed-service dates must be today or earlier. Input-validation code is included; additional invalid-input testing is still planned.
+## III. Android platform
 
-## Technology
+**A.** I built the app in Android Studio using Kotlin. The project supports Android devices starting at API level 24 and targets API level 37.
 
-| Component | Tool or implementation |
-| --- | --- |
-| Development environment | Android Studio |
-| Language | Kotlin |
-| User interface | Jetpack Compose and Material 3 |
-| Local storage | SQLite through SQLiteOpenHelper |
-| Database work | Kotlin coroutines on an IO thread |
-| Development testing | Android emulator |
-| Planned source repository | Assigned GitHub Classroom repository |
+**B.** I chose local storage so a driver can save and review records even when a repair shop has poor cell reception. The app works without an account or an internet connection.
 
-The current screens, form validation, record model, and database helper are in `MainActivity.kt`. The app uses the project's existing theme.
+## IV. Front end and back end support
 
-## Run the project
+**A.** I used Jetpack Compose and Material 3 to build the front end. The Home screen offers two actions, **Add Service** and **Service History**. The form keeps the entered values visible when a driver needs to correct a mistake.
 
-1. Open the complete Android Studio project, using the folder containing its Gradle settings file.
-2. Allow Gradle to sync and install any Android SDK components requested by Android Studio.
-3. Select the app run configuration and an Android emulator or configured Android device.
-4. Wait for the selected device to finish starting, then click Run.
+**B.** The back end runs on the device. I used `SQLiteOpenHelper` to manage the local SQLite database. Kotlin coroutines move database reads and writes off the main thread so the interface stays responsive.
 
-The complete project includes its Gradle files, Android manifest, resources, and theme. `MainActivity.kt` is one source file within that project.
+**C.** Each service has a unique ID in the `service_records` table. The app stores costs as whole cents, so a $49.99 charge becomes 4,999 cents. It saves dates in year, month, and day order so they sort chronologically.
 
-## Use the current prototype
+## V. Functionality
 
-1. Open Add Service from the Home screen.
-2. Enter the service description and date in MM/DD/YYYY format.
-3. Enter mileage as a whole number without commas.
-4. Enter cost without a dollar sign or commas, such as `49.99`.
-5. Tap Save Service.
-6. Review the saved entry in Service History.
-7. Use Back to Home to return to the main screen.
+**A.** The driver taps **Add Service**, describes the work, and enters the service date, mileage, and cost. The form starts with today’s date so a driver can record a visit immediately.
 
-## Testing completed
+**B.** The app checks all four fields before saving. The description must contain 1 to 100 characters. The date must be a real calendar date no later than today. Mileage must be a nonnegative whole number, and the cost must be nonnegative with at most two decimal places.
 
-The following manual emulator checks were completed on November 23, 2026:
+**C.** If an entry is invalid, a message above **Save Service** explains how to correct it. After a successful save, **Service History** opens so the driver can review the entry, add another service, or return home.
 
-| Check | Result |
-| --- | --- |
-| Build and launch the app in the emulator | Passed |
-| Enter and save a service, then view it in Service History | Passed |
-| Stop the app, run it again, and reopen Service History | Passed; the record remained saved |
+## VI. Design and wireframes
 
-Additional checks are planned for invalid input, multiple records, ordering by date, screen rotation, and a physical Android device.
+**A.** I placed **Add Service** and **Service History** on Home so the driver can start either task in one tap. **Upcoming Maintenance** appears in gray because that feature is still disabled.
 
-## Current limitations and remaining features
+![Three Android wireframes. Home shows one saved service. Add Service contains an oil change at 55,000 miles for $49.99. Service History shows the new oil change above an earlier tire rotation.](service-wireframes.png)
 
-- Vehicle information and current mileage are still placeholders.
-- Upcoming Maintenance is not implemented and its button is disabled.
-- Editing and deleting existing service records are not implemented.
-- Records are stored locally; account login and cloud synchronization are not implemented.
-- Physical-device testing and the final demonstration remain to be completed.
+*Figure 1. Home, Add Service, and Service History show an example oil change from entry to review.*
 
-## Changes in this update
+**B.** The sample begins with one saved tire rotation. After the driver saves the oil change, **Service History** shows the newer visit first. Returning home brings the saved count to two.
 
-The project has progressed from an initial outline to a working prototype. This update adds the main screens, service entry, history, and SQLite storage. It also includes form validation and records the successful service-entry and restart tests.
+## VII. Testing and results
 
-## Version changelog
+**A.** On November 23, 2026, I launched the app on the Medium Phone API 37 emulator, entered a service, and saved it. When **Service History** opened, I confirmed that the new entry appeared.
 
-| Stage | Version | Date | Changes or planned work |
-| --- | --- | --- | --- |
-| Previous | 0.1 | November 23, 2026 | Created the initial project outline, proposed features, screens, and development plan. |
-| Current | 0.2 | November 23, 2026 | Created and ran the Android Studio project. Added Home, Add Service, Service History, validation, and SQLite storage. Confirmed service saving and persistence after restarting the app. Prepared the README and updated outline. |
-| Future | 0.3 planned | Not scheduled | Add vehicle information, current mileage, and upcoming maintenance targets. Expand testing. |
-| Final | 1.0 planned | Final submission | Complete the planned features, testing, documentation, and physical-device demonstration. |
+**B.** I then stopped the app, launched it again, and reopened **Service History**. The same entry was still visible. This check confirmed that the record survived a restart.
 
-These versions identify development milestones. They do not indicate a change to the Android app's Gradle version settings.
+**C.** I still need to test invalid entries, date ordering with several records, and screen rotation. For example, I would enter an older receipt last and check that it appears below the newer visit.
 
-## Project outline and submission status
+## VIII. Version history and future work
 
-The [project outline](Car_Maintenance_Tracker_Outline.md) contains the problem statement, screen plan, progress update, changes section, and version changelog.
+**A.** In my initial outline, service entry and storage were planned features. By Module 5, I could enter a service and retrieve it after restarting the app. The changelog tracks project milestones separately from the version name in Android Studio.
 
-The next submission steps are to publish the complete project and this README to the assigned GitHub Classroom repository, publish the outline as a Wiki, and submit a downloaded README copy with the direct GitHub README link. The code and README must be kept current through week 7 in preparation for the final Module 8 program submission.
+| Milestone | Date | Project changes |
+| --- | --- | --- |
+| 0.1  Planning | Nov 23, 2026 | I defined the problem, chose a single vehicle as the scope, and outlined the main screens. |
+| 0.2  Module 5 | Nov 23, 2026 | I added the service form, validation, history, and SQLite storage. I verified that a saved entry survived an app restart. |
+| Final outline | Dec 12, 2026 | The report documents the working screens, includes three wireframes, and summarizes the emulator results. |
+| 0.3  Planned | Future work | The next update would add vehicle details, current mileage, and service targets by date or mileage. |
+| 1.0  Planned | Future work | The original plan calls for broader testing, updated documentation, and a demonstration on a physical Android device. |
+
+**B.** The current app records mileage at each service. The vehicle profile and current odometer reading on Home are still placeholders. A future update could use a current reading to show how far the driver is from a mileage target.
+
+**C.** During the demonstration on a physical Android device, I plan to add a service and restart the app. I will then show the saved record and the updated count on Home.
+
+## Project files
+
+[Earlier project outline](https://github.com/thailer1/car-maintenance-tracker/blob/9f73452a55e1f54e780d76e3672dbaa3ba98d40f/Car_Maintenance_Tracker_Outline.md) · [Kotlin source](app/src/main/java/com/example/carmaintencetracker/MainActivity.kt) · [Build settings](app/build.gradle.kts)
+
+## Running the app
+
+1. Open the full project in Android Studio from the folder containing `settings.gradle.kts`. The project needs its Android resources in `app/src/main/res` and its Kotlin `ui/theme` package.
+2. Let Gradle sync, select the `app` configuration and a compatible emulator or Android device, then click **Run**.
+3. Tap **Add Service**, enter the four values shown in Figure 1, and tap **Save Service**. Review the entry in **Service History**. The tire rotation in the figure is an example of a previously saved entry.
